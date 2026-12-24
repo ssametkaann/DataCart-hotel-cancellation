@@ -1,0 +1,9 @@
+Senaryo,Model,n,iptal oranı (taban),PR-AUC,PR-AUC − taban,ROC-AUC,duyarlılık,makro F1
+"0. Referans (ortak bölme, tüm öznitelikler)",Extra Trees,13071,0.273,0.753,0.48,0.894,0.672,0.796
+"0. Referans (ortak bölme, tüm öznitelikler)",HistGradientBoosting,13071,0.273,0.811,0.538,0.918,0.871,0.797
+1. Rezervasyon sonrası sütunlar çıkarıldı,Extra Trees,13071,0.273,0.652,0.379,0.843,0.564,0.73
+1. Rezervasyon sonrası sütunlar çıkarıldı,HistGradientBoosting,13071,0.273,0.708,0.435,0.867,0.86,0.729
+2. Tekrarlar silinmeden (rastgele bölme),Extra Trees,17909,0.37,0.937,0.566,0.956,0.833,0.882
+2. Tekrarlar silinmeden (rastgele bölme),HistGradientBoosting,17909,0.37,0.93,0.559,0.953,0.883,0.869
+3. Zamansal test (son %15 dönem),Extra Trees,13071,0.352,0.722,0.37,0.851,0.546,0.724
+3. Zamansal test (son %15 dönem),HistGradientBoosting,13071,0.352,0.762,0.41,0.87,0.897,0.751

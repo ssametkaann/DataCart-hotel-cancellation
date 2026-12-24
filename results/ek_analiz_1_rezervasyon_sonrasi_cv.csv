@@ -1,0 +1,5 @@
+Model,Öznitelikler,pr_auc,roc_auc,recall,f1_macro
+Extra Trees,tüm öznitelikler,0.758 ± 0.004,0.898 ± 0.003,0.654 ± 0.005,0.794 ± 0.004
+Extra Trees,rezervasyon sonrası çıkarıldı,0.661 ± 0.005,0.848 ± 0.002,0.550 ± 0.010,0.729 ± 0.003
+HistGradientBoosting,tüm öznitelikler,0.808 ± 0.004,0.918 ± 0.001,0.866 ± 0.003,0.799 ± 0.003
+HistGradientBoosting,rezervasyon sonrası çıkarıldı,0.711 ± 0.006,0.872 ± 0.002,0.871 ± 0.003,0.737 ± 0.003
