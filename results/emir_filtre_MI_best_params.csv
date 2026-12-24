@@ -1,0 +1,14 @@
+Model,Öznitelik alt kümesi,params
+Dummy (most_frequent),Tümü (referans),{}
+Lojistik regresyon,Tümü (referans),{'model__C': 10}
+Lojistik regresyon,Filtre: karşılıklı bilgi (k=30),{'model__C': 10}
+Karar ağacı,Tümü (referans),"{'model__min_samples_leaf': 20, 'model__max_depth': 16}"
+Karar ağacı,Filtre: karşılıklı bilgi (k=30),"{'model__min_samples_leaf': 20, 'model__max_depth': 16}"
+k-NN,Tümü (referans),"{'model__weights': 'uniform', 'model__n_neighbors': 51}"
+k-NN,Filtre: karşılıklı bilgi (k=30),"{'model__weights': 'uniform', 'model__n_neighbors': 51}"
+Random Forest,Tümü (referans),"{'model__min_samples_leaf': 3, 'model__max_features': 0.3, 'model__max_depth': 20}"
+Random Forest,Filtre: karşılıklı bilgi (k=30),"{'model__min_samples_leaf': 3, 'model__max_features': 0.3, 'model__max_depth': 20}"
+Extra Trees,Tümü (referans),"{'model__min_samples_leaf': 3, 'model__max_features': 0.3, 'model__max_depth': None}"
+Extra Trees,Filtre: karşılıklı bilgi (k=30),"{'model__min_samples_leaf': 3, 'model__max_features': 0.3, 'model__max_depth': None}"
+HistGradientBoosting,Tümü (referans),"{'model__min_samples_leaf': 50, 'model__max_depth': None, 'model__learning_rate': 0.1, 'model__l2_regularization': 1.0}"
+HistGradientBoosting,Filtre: karşılıklı bilgi (k=30),"{'model__min_samples_leaf': 50, 'model__max_depth': None, 'model__learning_rate': 0.1, 'model__l2_regularization': 1.0}"

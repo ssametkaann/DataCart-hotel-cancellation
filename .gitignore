@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+# Ham veri (data/hotel_bookings.csv) depodadır; işlenmiş veri prepare_data.py ile üretilir
+data/*.zip
+data/processed/

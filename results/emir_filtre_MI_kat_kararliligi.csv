@@ -1,0 +1,40 @@
+Öznitelik,Durum,Seçildiği kat sayısı,kat1 seçildi,kat1 MI sırası,kat1 MI skoru,kat2 seçildi,kat2 MI sırası,kat2 MI skoru,kat3 seçildi,kat3 MI sırası,kat3 MI skoru,kat4 seçildi,kat4 MI sırası,kat4 MI skoru,kat5 seçildi,kat5 MI sırası,kat5 MI skoru
+cat__agent_240,değişken,1,0,36,0.0046,0,44,0.0031,0,46,0.0031,0,31,0.0067,1,28,0.007
+cat__agent_28,değişken,1,1,28,0.0062,0,36,0.0038,0,73,0.0014,0,156,0.0,0,66,0.0017
+cat__country_HUN,değişken,1,0,119,0.0,0,123,0.0,1,28,0.0057,0,52,0.0024,0,32,0.0059
+cat__hotel_Resort Hotel,değişken,1,0,33,0.0054,1,29,0.0061,0,38,0.0041,0,37,0.0051,0,50,0.0029
+num__arrival_date_week_number,değişken,1,0,76,0.0008,0,43,0.0032,0,31,0.0052,1,27,0.0074,0,33,0.0056
+num__arrival_date_year,değişken,1,0,61,0.0017,0,51,0.0026,0,36,0.0048,0,32,0.0061,1,30,0.0067
+num__arrival_month_num,değişken,1,1,24,0.007,0,31,0.0058,0,34,0.0049,0,38,0.0041,0,57,0.0022
+num__stays_in_weekend_nights,değişken,1,0,32,0.0055,1,30,0.0059,0,35,0.0049,0,33,0.0059,0,51,0.0029
+cat__customer_type_Transient-Party,değişken,3,1,27,0.0064,1,20,0.0089,0,33,0.005,0,35,0.0054,1,26,0.0075
+num__stays_in_week_nights,değişken,3,1,20,0.0088,1,22,0.0083,0,32,0.0051,1,30,0.0068,0,36,0.0048
+num__total_guests,değişken,3,0,35,0.0051,0,45,0.0031,1,30,0.0055,1,19,0.0087,1,29,0.0069
+cat__assigned_room_type_A,değişken,4,1,26,0.0067,1,26,0.0081,1,13,0.0109,0,34,0.0056,1,18,0.0093
+cat__country_PRT,değişken,4,1,16,0.0103,1,16,0.0098,1,21,0.0087,1,28,0.0073,0,34,0.0052
+num__adults,değişken,4,1,21,0.0083,1,27,0.0081,1,27,0.0071,1,26,0.0075,0,31,0.0064
+num__children,değişken,4,1,30,0.006,0,33,0.0048,1,29,0.0055,1,25,0.0077,1,27,0.0071
+num__is_repeated_guest,değişken,4,1,29,0.0062,0,32,0.0055,1,18,0.0096,1,18,0.0091,1,16,0.0104
+num__previous_bookings_not_canceled,değişken,4,0,34,0.0053,1,23,0.0083,1,23,0.0081,1,22,0.0079,1,19,0.009
+num__total_of_special_requests,değişken,4,0,31,0.0059,1,14,0.0104,1,12,0.0126,1,12,0.0118,1,13,0.0114
+cat__agent_9,her katta,5,1,7,0.0211,1,7,0.0195,1,7,0.0226,1,6,0.0235,1,6,0.0235
+cat__agent_missing,her katta,5,1,15,0.0108,1,13,0.0115,1,16,0.01,1,13,0.0114,1,12,0.0117
+cat__company_missing,her katta,5,1,9,0.0145,1,9,0.0161,1,10,0.0142,1,10,0.0151,1,10,0.0144
+cat__customer_type_Transient,her katta,5,1,10,0.013,1,11,0.0133,1,9,0.0169,1,9,0.0164,1,9,0.0146
+cat__deposit_type_No Deposit,her katta,5,1,6,0.0221,1,6,0.0234,1,6,0.0252,1,7,0.0213,1,7,0.0228
+cat__deposit_type_Non Refund,her katta,5,1,13,0.0115,1,12,0.0116,1,15,0.0103,1,11,0.0119,1,11,0.0119
+cat__distribution_channel_Direct,her katta,5,1,12,0.0118,1,18,0.0091,1,20,0.0093,1,15,0.0092,1,17,0.0098
+cat__distribution_channel_TA/TO,her katta,5,1,8,0.0173,1,8,0.0191,1,8,0.0197,1,8,0.0186,1,8,0.0181
+cat__hotel_City Hotel,her katta,5,1,14,0.0109,1,17,0.0094,1,14,0.0104,1,23,0.0079,1,22,0.0083
+cat__market_segment_Direct,her katta,5,1,23,0.0071,1,28,0.0069,1,22,0.0083,1,24,0.0078,1,25,0.0077
+cat__market_segment_Offline TA/TO,her katta,5,1,18,0.0093,1,19,0.0091,1,24,0.0081,1,29,0.0069,1,24,0.0077
+cat__market_segment_Online TA,her katta,5,1,5,0.0294,1,5,0.0275,1,3,0.0327,1,4,0.0311,1,4,0.0311
+cat__meal_BB,her katta,5,1,25,0.0067,1,25,0.0082,1,26,0.0071,1,20,0.0083,1,14,0.0108
+cat__reserved_room_type_A,her katta,5,1,22,0.008,1,24,0.0083,1,17,0.01,1,17,0.0091,1,20,0.0089
+num__adr,her katta,5,1,1,0.0379,1,1,0.0403,1,2,0.0381,1,1,0.0394,1,1,0.0389
+num__booking_changes,her katta,5,1,11,0.0126,1,10,0.0139,1,11,0.0135,1,14,0.0112,1,15,0.0107
+num__lead_time,her katta,5,1,2,0.0366,1,2,0.0359,1,1,0.0403,1,2,0.0388,1,2,0.0374
+num__previous_cancellations,her katta,5,1,17,0.0097,1,21,0.0088,1,19,0.0095,1,16,0.0091,1,23,0.0079
+num__required_car_parking_spaces,her katta,5,1,4,0.0302,1,3,0.0325,1,5,0.0298,1,3,0.0315,1,5,0.0302
+num__room_type_changed,her katta,5,1,3,0.0306,1,4,0.0307,1,4,0.0322,1,5,0.031,1,3,0.032
+num__total_nights,her katta,5,1,19,0.0089,1,15,0.0099,1,25,0.0071,1,21,0.0082,1,21,0.0085

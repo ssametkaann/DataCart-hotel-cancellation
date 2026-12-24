@@ -1,0 +1,31 @@
+secilen_oznitelik
+num__lead_time
+num__stays_in_week_nights
+num__adults
+num__children
+num__previous_cancellations
+num__previous_bookings_not_canceled
+num__booking_changes
+num__adr
+num__required_car_parking_spaces
+num__total_of_special_requests
+num__arrival_date_year
+num__total_nights
+num__total_guests
+num__room_type_changed
+cat__hotel_City Hotel
+cat__meal_BB
+cat__country_PRT
+cat__market_segment_Direct
+cat__market_segment_Offline TA/TO
+cat__market_segment_Online TA
+cat__distribution_channel_TA/TO
+cat__reserved_room_type_A
+cat__assigned_room_type_A
+cat__deposit_type_No Deposit
+cat__deposit_type_Non Refund
+cat__agent_9
+cat__agent_missing
+cat__company_missing
+cat__customer_type_Transient
+cat__customer_type_Transient-Party
