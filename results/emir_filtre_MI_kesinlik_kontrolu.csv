@@ -1,0 +1,3 @@
+Model,Öznitelik alt kümesi,eşik (eğitim ÇD'den),ÇD kesinlik,ÇD duyarlılık,test kesinlik,test duyarlılık,"test kesinlik (eşik 0,5)","test duyarlılık (eşik 0,5)",ölçüt sağlandı mı
+Extra Trees,Tümü (referans),0.623,0.752,0.7,0.749,0.715,0.679,0.813,Evet
+HistGradientBoosting,Tümü (referans),0.704,0.743,0.7,0.736,0.709,0.624,0.873,Evet
