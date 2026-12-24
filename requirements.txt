@@ -1,5 +1,8 @@
-pandas>=2.0
-numpy>=1.24
-scikit-learn>=1.3
+# Sonuçların birebir tekrarlanması için sürümler sabitlendi (Python 3.10–3.13).
+# scikit-learn 1.10 ve sonrası LogisticRegression(penalty=...) parametresini kaldırdı.
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.2.6
 matplotlib>=3.7
 jupyter>=1.0
+tabulate>=0.9
