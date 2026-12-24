@@ -1,14 +1,16 @@
-"""Raporun Şekil 2 ve Şekil 3 grafiklerini depodaki verilerden üretir.
+"""Raporun Şekil 1, Şekil 2 ve Şekil 3 grafiklerini depodaki verilerden üretir.
 
+- Şekil 1: geliş ayına göre iptal oranı.
 - Şekil 2: lead_time aralıklarına ve pazar segmentine göre iptal oranı.
-  Yalnızca eğitim kümesi (data/processed/train.csv) okunur.
+  Şekil 1 ve 2 için yalnızca eğitim kümesi (data/processed/train.csv) okunur.
 - Şekil 3: modellere göre ÇD PR-AUC; tüm öznitelikler, L1 (87) ve MI (30).
   Yalnızca 5 katlı ÇD sonuçları (results/*_cv_results.csv) okunur.
 Test kümesi kullanılmaz ve hiçbir model eğitilmez.
 
 Önce src/prepare_data.py, 02 ve 03 defterleri çalışmış olmalıdır.
 Kullanım (depo kökünden): python src/rapor_sekilleri.py
-Çıktı: results/figures/rapor_sekil2_iptal_oranlari.png, results/figures/rapor_sekil3_modeller.png
+Çıktı (results/figures/): rapor_sekil1_aylik_iptal.png, rapor_sekil2_iptal_oranlari.png,
+rapor_sekil3_modeller.png
 """
 from pathlib import Path
 
@@ -31,6 +33,30 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "
 def virgullu(x, basamak):
     """Ondalık ayırıcı olarak virgül kullanır."""
     return f"{x:.{basamak}f}".replace(".", ",")
+
+
+def sekil1():
+    tr = pd.read_csv(ROOT / "data" / "processed" / "train.csv",
+                     usecols=["arrival_date_year", "arrival_date_month", HEDEF])
+    ay = pd.to_datetime(tr["arrival_date_year"].astype(str) + "-" + tr["arrival_date_month"], format="%Y-%B")
+    oran = 100 * tr.groupby(ay)[HEDEF].mean()
+    ortalama = 100 * tr[HEDEF].mean()
+    x = np.arange(len(oran))
+
+    fig, ax = plt.subplots(figsize=(6.3, 2.4))
+    ax.axhline(ortalama, color=GRI, ls="--", lw=0.9)
+    ax.text(3, ortalama + 0.5, f"genel ortalama %{virgullu(ortalama, 1)}", color="#595959", fontsize=7, va="bottom")
+    ax.plot(x, oran, color=MAVI, marker="o", ms=3.5, lw=1.5)
+    for i in (int(oran.argmin()), int(oran.argmax())):
+        ax.annotate(virgullu(oran.iloc[i], 1), (i, oran.iloc[i]), textcoords="offset points",
+                    xytext=(6, -3), ha="left", fontsize=7)
+    ax.set_xticks(x[::3], oran.index.strftime("%Y-%m")[::3])
+    ax.set(title="Geliş ayına göre iptal oranı (eğitim kümesi)", xlabel="Geliş ayı (yıl-ay)",
+           ylabel="İptal oranı (%)", ylim=(10, 40), xlim=(-0.6, len(oran) + 0.4))
+    fig.tight_layout()
+    fig.savefig(FIG / "rapor_sekil1_aylik_iptal.png")
+    plt.close(fig)
+    return oran
 
 
 def sekil2():
@@ -96,6 +122,8 @@ def sekil3():
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
+    aylik = sekil1()
+    print("Şekil 1, ay (%):", {k.strftime("%Y-%m"): round(v, 1) for k, v in aylik.items()})
     sol, sag = sekil2()
     print("Şekil 2, lead_time (%):", sol.round(1).to_dict())
     print("Şekil 2, segment (%):", sag.round(1).to_dict())
