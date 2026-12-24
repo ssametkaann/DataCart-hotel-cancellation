@@ -3,7 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
-# Ham veri depoya eklenmez (Kaggle'dan indirilir, bkz. data/README.md)
-data/*.csv
+# Ham veri (data/hotel_bookings.csv) depodadır; işlenmiş veri prepare_data.py ile üretilir
 data/*.zip
 data/processed/
