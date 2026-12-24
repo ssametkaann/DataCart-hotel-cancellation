@@ -6,33 +6,47 @@
 |---|---|
 | Ekip | DataCart |
 | Üyeler | Emir Ali Karakaya (23040101023), Samet Kaan Temiz (23040101084) |
-| Veri seti | [Hotel Booking Demand](https://www.kaggle.com/jessemostipak/hotel-booking-demand) (Antonio vd., 2019, CC BY 4.0) |
-| Sunum videosu | _YouTube bağlantısı eklenecek_ |
+| Veri seti | [Hotel Booking Demand](https://www.kaggle.com/jessemostipak/hotel-booking-demand) (Antonio vd., 2019, CC BY 4.0), `data/hotel_bookings.csv` |
+| Sunum videosu | _YouTube bağlantısı eklenecek_ · `.mp4` dosyası depoda |
+| Rapor ve sunum | `reports/` klasöründe (PDF ve PowerPoint) |
 
 ## Araştırma sorusu
-Rezervasyon yapıldığı anda bilinen bilgilerle (rezervasyon-sonrası bilgiler ve hedefi ele veren sütunlar hariç) bir rezervasyonun iptal edilip edilmeyeceği (`is_canceled`) ne kadar doğru tahmin edilebilir; k-NN, lojistik regresyon, karar ağacı ve Random Forest bu soruda birbirine göre nasıl performans gösterir?
+Rezervasyon anında bilinen bilgilerle bir otel rezervasyonunun iptal edilip edilmeyeceği (`is_canceled`, 1 = iptal) ne kadar doğru tahmin edilebilir?
 
-## Veri hazırlığı özeti
-- `reservation_status` ve `reservation_status_date` sütunları **hedef sızıntısı** nedeniyle atılır.
-- Tam tekrar eden satırlar silinir (sızıntı sütunları atıldıktan sonra ≈ 87 bin benzersiz satır kalır).
-- Son dönem (≈ %15, Haziran–Ağustos 2017) **zamansal test kümesi** olarak ayrılır ve yalnızca son değerlendirmede bir kez kullanılır.
-- Imputing, ölçekleme, kodlama ve öznitelik seçimi `Pipeline` içinde, yalnızca eğitim katlarında öğrenilir.
+**Başarı ölçütü:** Test PR-AUC, çoğunluk sınıfı temel modelinden en az 0,15 yüksek olmalı. Eğitimde seçilen bir eşikte duyarlılık ≥ 0,70 iken kesinlik ≥ 0,50 olmalı.
+
+## Ortak protokol (iki üye için aynı, `src/common.py`)
+- `reservation_status` ve `reservation_status_date` hedefi sızdırdığı için atılır. 32.252 tam tekrar satır bölmeden önce silinir. Kalan: 87.138 satır, iptal oranı %27,3.
+- Veri `is_canceled`'a göre katmanlı olarak %85 eğitim / %15 test bölünür (tohum 42). Test indeksleri `data/split/test_index.csv` dosyasındadır.
+- Eğitim verisinde 5 katlı `StratifiedKFold` (tohum 42) kullanılır. Eksik değer doldurma, ölçekleme, one-hot kodlama ve öznitelik seçimi `Pipeline` içinde, yalnızca eğitim katlarında öğrenilir. Dengesizlik için `class_weight="balanced"` kullanılır.
+- Ölçütler: PR-AUC (birincil), ROC-AUC, iptal sınıfının duyarlılığı ve makro F1. Hepsi ÇD ortalama ± ss olarak verilir. Test kümesi en sonda, en iyi iki model için bir kez kullanılır.
+- Modeller: Dummy, lojistik regresyon, karar ağacı, k-NN, Random Forest, Extra Trees ve HistGradientBoosting. Hiperparametreler `RandomizedSearchCV` ile seçilir.
+- **Bireysel adım (öznitelik seçimi):** Emir Ali'nin yolu filtre (karşılıklı bilgi, k=30). Samet Kaan'ın yolu gömülü (L1 lojistik regresyon). Tüm özniteliklerin kullanıldığı küme ortak referanstır.
 
 ## Yapı
 ```
-data/        Ham veri (depoda yok, bkz. data/README.md)
-src/         Betikler (prepare_data.py: sızıntı sütunları, tekrarlar, zamansal ayırma)
-notebooks/   Keşifsel analiz ve modelleme defterleri
-results/     Tablolar ve grafikler
-reports/     Proje önerisi ve final raporu
+data/        hotel_bookings.csv (ham veri) ve split/test_index.csv
+src/         prepare_data.py (ortak bölme) · common.py (ön işleme, ÇD, ölçütler, modeller)
+             precision_check.py (kesinlik/eşik kontrolü)
+notebooks/   01 EDA · 02 Emir: filtre (MI) · 03 Samet: gömülü (L1) · 04 ek analizler
+results/     Tablolar (CSV) ve figures/
+reports/     Proje önerisi, final raporu (PDF), sunum (PPTX)
 ```
 
 ## Çalıştırma
+Python 3.10–3.13 gerekir. Sürümler `requirements.txt` dosyasında sabittir (scikit-learn 1.7.2). scikit-learn 1.10 ve sonrasında L1 hücresi çalışmaz.
 ```bash
 pip install -r requirements.txt
-# 1) hotel_bookings.csv dosyasını data/ klasörüne koyun
-python src/prepare_data.py
+python src/prepare_data.py                 # data/processed/train.csv ve test.csv
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 01_veri_ve_eda.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 02_Emir_filtre_MI.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 03_Samet_gomulu_L1.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 04_ek_analizler.ipynb
+python ../src/precision_check.py samet_gomulu_L1
+python ../src/precision_check.py emir_filtre_MI
 ```
+Süreler (dizüstü bilgisayar): her modelleme defteri yaklaşık 1,5 saat, ek analizler 5–10 dakika, kesinlik kontrolü yaklaşık 5 dakika. Hızlı deneme için `DATACART_QUICK=1` ortam değişkeni küçük bir alt örnekle çalışır. Bu modun **sonuçları raporda kullanılmaz**.
 
 ## Kaynakça
 1. N. Antonio, A. de Almeida, L. Nunes, "Hotel booking demand datasets," *Data in Brief*, vol. 22, pp. 41–49, 2019, doi:10.1016/j.dib.2018.11.126.
