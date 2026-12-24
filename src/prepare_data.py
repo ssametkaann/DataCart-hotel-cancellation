@@ -1,54 +1,53 @@
-"""Veri hazırlama: sızıntı sütunlarını at, tekrarları temizle, zamansal test ayrımı yap.
+"""Ortak veri hazırlığı ve ORTAK eğitim/test bölmesi (tüm ekip üyeleri için aynı).
 
 Kullanım:  python src/prepare_data.py
 Girdi   :  data/hotel_bookings.csv
-Çıktı   :  data/processed/train_dev.csv, data/processed/test.csv
+Çıktı   :  data/processed/train.csv, data/processed/test.csv,
+           data/split/test_index.csv  (depoya eklenir: bölmenin kanıtı)
 
-Not: Imputing, ölçekleme, kodlama ve seçim burada YAPILMAZ; bunlar
-modelleme aşamasında Pipeline içinde, yalnızca eğitim katlarında öğrenilir.
+Adımlar:
+1) Hedefi ele veren sütunlar atılır (reservation_status, reservation_status_date).
+2) Tam tekrar eden satırlar silinir. (Aynı rezervasyonun hem eğitimde hem testte
+   bulunup sonucu şişirmesini önlemek için bölmeden ÖNCE yapılır.)
+3) Katmanlı (is_canceled'a göre), sabit random_state ile tek bir eğitim/test bölmesi.
+
+Imputing, ölçekleme, kodlama, öznitelik seçimi burada YAPILMAZ; bunlar
+Pipeline içinde, yalnızca eğitim katlarında öğrenilir (bkz. src/common.py).
 """
 from pathlib import Path
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "hotel_bookings.csv"
 OUT = ROOT / "data" / "processed"
+SPLIT = ROOT / "data" / "split"
 TARGET = "is_canceled"
-LEAKAGE = ["reservation_status", "reservation_status_date"]  # hedefi doğrudan ele verir
-TEST_FRACTION = 0.15  # zaman olarak en son %15 (≈ Haz–Ağu 2017)
-
-MONTHS = {m: i for i, m in enumerate(
-    ["January", "February", "March", "April", "May", "June", "July",
-     "August", "September", "October", "November", "December"], 1)}
+LEAKAGE = ["reservation_status", "reservation_status_date"]
+SEED = 42
+TEST_SIZE = 0.15
 
 
 def main() -> None:
     df = pd.read_csv(RAW)
     print(f"Ham veri: {df.shape}")
-
     df = df.drop(columns=LEAKAGE)
-
     n0 = len(df)
     df = df.drop_duplicates().reset_index(drop=True)
     print(f"Tekrar satır silindi: {n0 - len(df)} -> {len(df)} satır")
 
-    # Zaman sıralaması için varış tarihi (yalnızca ayırma için; modele girdi olarak verilmez)
-    df["_arrival"] = pd.to_datetime(dict(
-        year=df["arrival_date_year"],
-        month=df["arrival_date_month"].map(MONTHS),
-        day=df["arrival_date_day_of_month"]))
-    df = df.sort_values("_arrival", kind="stable").reset_index(drop=True)
-
-    cut = int(len(df) * (1 - TEST_FRACTION))
-    train_dev, test = df.iloc[:cut].copy(), df.iloc[cut:].copy()
-    print(f"train_dev: {len(train_dev)} (iptal oranı {train_dev[TARGET].mean():.3f}), "
-          f"{train_dev['_arrival'].min().date()} -> {train_dev['_arrival'].max().date()}")
-    print(f"test     : {len(test)} (iptal oranı {test[TARGET].mean():.3f}), "
-          f"{test['_arrival'].min().date()} -> {test['_arrival'].max().date()}")
+    train, test = train_test_split(
+        df, test_size=TEST_SIZE, stratify=df[TARGET], random_state=SEED)
+    train, test = train.sort_index(), test.sort_index()
+    print(f"train: {len(train)} (iptal oranı {train[TARGET].mean():.4f})")
+    print(f"test : {len(test)} (iptal oranı {test[TARGET].mean():.4f})")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    train_dev.drop(columns="_arrival").to_csv(OUT / "train_dev.csv", index=False)
-    test.drop(columns="_arrival").to_csv(OUT / "test.csv", index=False)
+    SPLIT.mkdir(parents=True, exist_ok=True)
+    train.to_csv(OUT / "train.csv", index=False)
+    test.to_csv(OUT / "test.csv", index=False)
+    pd.Series(test.index, name="row_index_after_dedup").to_csv(
+        SPLIT / "test_index.csv", index=False)
 
 
 if __name__ == "__main__":

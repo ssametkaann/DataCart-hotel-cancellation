@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+# Ham veri depoya eklenmez (Kaggle'dan indirilir, bkz. data/README.md)
+data/*.csv
+data/*.zip
+data/processed/

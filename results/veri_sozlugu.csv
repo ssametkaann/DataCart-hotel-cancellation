@@ -1,0 +1,33 @@
+Değişken,Açıklama,Tür,Birim / kategoriler,Eksik %,Benzersiz,Rol
+hotel,Otel türü (Resort Hotel / City Hotel),kategorik,2 kategori,0.0,2,öznitelik
+is_canceled,Rezervasyon iptal edildi mi,ikili,"1 = iptal, 0 = iptal yok",0.0,2,hedef
+lead_time,Rezervasyon ile varış arasındaki süre,sayısal,gün,0.0,478,öznitelik
+arrival_date_year,Varış yılı,tarih,yıl,0.0,3,öznitelik
+arrival_date_month,Varış ayı,tarih,12 ay adı,0.0,12,öznitelik
+arrival_date_week_number,Varış haftası (yıl içinde),tarih,1–53,0.0,53,öznitelik
+arrival_date_day_of_month,Varış günü (ay içinde),tarih,1–31,0.0,31,öznitelik
+stays_in_weekend_nights,Hafta sonu gecelik konaklama sayısı,sayısal,gece,0.0,16,öznitelik
+stays_in_week_nights,Hafta içi gecelik konaklama sayısı,sayısal,gece,0.0,34,öznitelik
+adults,Yetişkin sayısı,sayısal,kişi,0.0,14,öznitelik
+children,Çocuk sayısı,sayısal,kişi,0.0,5,öznitelik
+babies,Bebek sayısı,sayısal,kişi,0.0,5,öznitelik
+meal,Yemek paketi,kategorik,"BB, HB, FB, SC, Undefined",0.0,5,öznitelik
+country,Müşterinin ülkesi (ISO 3166-1 alpha-3),kategorik,yüksek kardinalite,0.53,174,öznitelik
+market_segment,Pazar segmenti,kategorik,"TA/TO, Online TA, Direct, ...",0.0,8,öznitelik
+distribution_channel,Dağıtım kanalı,kategorik,"TA/TO, Direct, Corporate, GDS",0.0,5,öznitelik
+is_repeated_guest,Daha önce gelen misafir mi,ikili,1 = evet,0.0,2,öznitelik
+previous_cancellations,Önceki iptal sayısı,sayısal,adet,0.0,15,öznitelik
+previous_bookings_not_canceled,Önceki iptal edilmeyen rezervasyon sayısı,sayısal,adet,0.0,66,öznitelik
+reserved_room_type,Rezerve edilen oda tipi (kodlanmış),kategorik,A–L,0.0,10,öznitelik
+assigned_room_type,Atanan oda tipi (kodlanmış),kategorik,A–L,0.0,11,öznitelik (rezervasyon sonrası olabilir)
+booking_changes,Rezervasyonda yapılan değişiklik sayısı,sayısal,adet,0.0,21,öznitelik (rezervasyon sonrası olabilir)
+deposit_type,Depozito türü,kategorik,"No Deposit, Non Refund, Refundable",0.0,3,öznitelik
+agent,Rezervasyonu yapan acenta kimliği (anonim),kategorik,yüksek kardinalite,13.91,323,öznitelik
+company,Ödemeyi yapan firma kimliği (anonim),kategorik,yüksek kardinalite,94.01,333,öznitelik
+days_in_waiting_list,Onaydan önce bekleme listesinde geçen süre,sayısal,gün,0.0,120,öznitelik
+customer_type,Müşteri tipi,kategorik,"Transient, Contract, Group, Transient-party",0.0,4,öznitelik
+adr,Ortalama günlük oda ücreti,sayısal,para birimi/gece,0.0,8174,öznitelik
+required_car_parking_spaces,İstenen otopark yeri sayısı,sayısal,adet,0.0,5,öznitelik (rezervasyon sonrası olabilir)
+total_of_special_requests,Özel istek sayısı,sayısal,adet,0.0,6,öznitelik (rezervasyon sonrası olabilir)
+reservation_status,Rezervasyonun son durumu (Canceled / No-Show / Check-Out),kategorik,3 kategori,–,–,DIŞARIDA BIRAKILDI (hedefi doğrudan sızdırır)
+reservation_status_date,Son durumun tarihi,tarih,tarih,–,–,DIŞARIDA BIRAKILDI (hedef sızıntısı)
