@@ -7,7 +7,7 @@
 | Ekip | DataCart |
 | Üyeler | Emir Ali Karakaya (23040101023), Samet Kaan Temiz (23040101084) |
 | Veri seti | [Hotel Booking Demand](https://www.kaggle.com/jessemostipak/hotel-booking-demand) (Antonio vd., 2019, CC BY 4.0), `data/hotel_bookings.csv` |
-| Sunum videosu | _YouTube bağlantısı eklenecek_ · `.mp4` dosyası depoda |
+| Sunum videosu | _YouTube bağlantısı eklenecek_ · `.mp4` dosyası `reports/` klasöründe |
 | Rapor ve sunum | `reports/` klasöründe (PDF ve PowerPoint) |
 
 ## Araştırma sorusu
@@ -28,11 +28,22 @@ Rezervasyon anında bilinen bilgilerle bir otel rezervasyonunun iptal edilip edi
 data/        hotel_bookings.csv (ham veri) ve split/test_index.csv
 src/         prepare_data.py (ortak bölme) · common.py (ön işleme, ÇD, ölçütler, modeller)
              precision_check.py (kesinlik/eşik kontrolü) · rapor_sekilleri.py (rapordaki Şekil 1–3)
-notebooks/   01 EDA · 02 Emir: filtre (MI) · 02b Emir: k duyarlılığı · 03 Samet: gömülü (L1) · 04 ek analizler
-             05 Samet: hata analizi ve permütasyon önemi
+notebooks/   Defterler (adlar yönergeye göre, eşleşme aşağıda)
 results/     Tablolar (CSV) ve figures/
-reports/     Proje önerisi, final raporu (PDF), sunum (PPTX)
+reports/     Proje önerisi, final raporu (PDF), sunum (PPTX) ve sunum videosu (MP4)
 ```
+
+### Defterler
+Dosya adları yönergedeki kurala göre defteri yazan üyenin adıyla başlar. Raporda defterlere kısa numaralarıyla atıf yapılır:
+
+| Raporda | Dosya | İçerik |
+|---|---|---|
+| 01 | `SametKaanTemiz_23040101084_DataCart_FET445_1.ipynb` | Veri tanıma, veri sözlüğü ve EDA |
+| 02 | `EmirAliKarakaya_23040101023_DataCart_FET445_1.ipynb` | Emir: filtre seçimi (karşılıklı bilgi, k=30) ile modelleme |
+| 02b | `EmirAliKarakaya_23040101023_DataCart_FET445_2.ipynb` | Emir: MI için k duyarlılığı ve kat kararlılığı |
+| 03 | `SametKaanTemiz_23040101084_DataCart_FET445_2.ipynb` | Samet: gömülü seçim (L1 lojistik regresyon) ile modelleme |
+| 04 | `SametKaanTemiz_23040101084_DataCart_FET445_3.ipynb` | Ek analizler: rezervasyon sonrası sütunlar, tekrarlar, zamansal test, alt gruplar |
+| 05 | `SametKaanTemiz_23040101084_DataCart_FET445_4.ipynb` | Samet: hata analizi ve permütasyon önemi |
 
 ## Çalıştırma
 Python 3.10–3.13 gerekir. Sürümler `requirements.txt` dosyasında sabittir (scikit-learn 1.7.2). scikit-learn 1.10 ve sonrasında L1 hücresi çalışmaz.
@@ -40,14 +51,14 @@ Python 3.10–3.13 gerekir. Sürümler `requirements.txt` dosyasında sabittir (
 pip install -r requirements.txt
 python src/prepare_data.py                 # data/processed/train.csv ve test.csv
 cd notebooks
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 01_veri_ve_eda.ipynb
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 02_Emir_filtre_MI.ipynb
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 03_Samet_gomulu_L1.ipynb
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 02b_Emir_k_duyarliligi.ipynb   # 02 ve 03'ün sonuç dosyalarını okur
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 04_ek_analizler.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 SametKaanTemiz_23040101084_DataCart_FET445_1.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 EmirAliKarakaya_23040101023_DataCart_FET445_1.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 SametKaanTemiz_23040101084_DataCart_FET445_2.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 EmirAliKarakaya_23040101023_DataCart_FET445_2.ipynb   # 02b: 02 ve 03'ün sonuç dosyalarını okur
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 SametKaanTemiz_23040101084_DataCart_FET445_3.ipynb
 python ../src/precision_check.py samet_gomulu_L1
 python ../src/precision_check.py emir_filtre_MI
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 05_Samet_hata_analizi_ve_onem.ipynb   # precision_check'in yazdığı eşiği okur
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 SametKaanTemiz_23040101084_DataCart_FET445_4.ipynb   # 05: precision_check'in yazdığı eşiği okur
 python ../src/rapor_sekilleri.py           # raporun Şekil 1–3 görselleri
 ```
 Süreler (dizüstü bilgisayar): her modelleme defteri makineye ve seçiciye göre 1,5–4 saat, ek analizler 5–10 dakika, kesinlik kontrolü yaklaşık 5 dakika. Hızlı deneme için `DATACART_QUICK=1` ortam değişkeni küçük bir alt örnekle çalışır. Bu modun **sonuçları raporda kullanılmaz**.
