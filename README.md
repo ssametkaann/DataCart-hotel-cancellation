@@ -7,7 +7,7 @@
 | Ekip | DataCart |
 | Üyeler | Emir Ali Karakaya (23040101023), Samet Kaan Temiz (23040101084) |
 | Veri seti | [Hotel Booking Demand](https://www.kaggle.com/jessemostipak/hotel-booking-demand) (Antonio vd., 2019, CC BY 4.0), `data/hotel_bookings.csv` |
-| Sunum videosu | _YouTube bağlantısı eklenecek_ · `.mp4` dosyası `reports/` klasöründe |
+| Sunum videosu | [YouTube](https://www.youtube.com/watch?v=9PUU-1rFvMM) · `.mp4` dosyası `reports/` klasöründe |
 | Rapor ve sunum | `reports/` klasöründe (PDF ve PowerPoint) |
 
 ## Araştırma sorusu
